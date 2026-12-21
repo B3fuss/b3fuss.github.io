@@ -7,52 +7,24 @@
 %-------------------------------------------------------------------------------
 %	CONTENT
 %-------------------------------------------------------------------------------
-%\vspace{-0.3cm}
 
-% Year in the left column, venues in the right, newest first. \pvenue is a
-% slightly smaller \honortitlestyle so the lists stay compact.
-\newcommand*{\pvenue}[1]{{\fontsize{9pt}{1.15em}\bodyfont\color{graytext} #1}}
+% One run-in paragraph per year, newest first: bold year, then venues separated
+% by commas. Details of a venue go in parentheses, so commas stay unambiguous.
+% \interlinepenalty keeps a year from splitting across pages.
+\newcommand*{\presyear}[2]{%
+  {\interlinepenalty=10000 \fontsize{10pt}{1.2em}\bodyfont\color{graytext}\noindent\textbf{#1}: #2\par}\vspace{-1mm}}
 
-\begin{center}
-  \setlength\tabcolsep{0pt}
-  \setlength{\extrarowheight}{2pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} R{1.7cm} L{\textwidth - 2.5cm}}
+% Marks a talk that is scheduled but has not happened yet.
+\newcommand*{\sched}{\textsuperscript{*}}
 
-    \honordatestyle{2026} &
-      \pvenue{ECBE (U Chicago); NBER Public Economics Spring Meeting; NBER Summer Institute, Urban Economics; AI Behavioral Science Workshop (Stanford); UC Berkeley; LSE (Economics); LSE (Management); University of Pittsburgh} \\
+{\fontsize{9pt}{1.2em}\bodyfont\color{graytext}\noindent\textit{including scheduled\sched}\par}\vspace{-1mm}
 
-    \honordatestyle{2025} &
-      \pvenue{SITE Economics \& Psychology (Stanford); BEAM, JMC session (UC Berkeley); Tel Aviv U; Hebrew U; Ben-Gurion U; Warwick Business School} \\
+\presyear{2027}{Yale (Experimental Economics Workshop on Political Economy)\sched}
 
-    \honordatestyle{2024} &
-      \pvenue{Hebrew U; Bar-Ilan U} \\
+\presyear{2026}{ECBE (U Chicago), NBER (Public Economics Spring Meeting), NBER SI (Urban Economics), AI Behavioral Science Workshop (Stanford), UC Berkeley, LSE (Economics), LSE (Management), University of Pittsburgh, Riederau Workshop on Understanding of and Support for Economic Policies, Behavioral Approaches to Financial Decision Making (Booth), Brown, University of Toronto, CESifo (Behavioural Economics)}
 
-    \honordatestyle{2023} &
-      \pvenue{Stanford} \\
+\presyear{2025}{SITE (Economics \& Psychology), BEAM (JMC session, UC Berkeley), Tel Aviv U, Hebrew U, Ben-Gurion U, Warwick Business School}
 
-    \honordatestyle{2022} &
-      \pvenue{MATCH-UP (TU Vienna); INFORMS (Indianapolis)} \\
+\presyear{Pre-2025}{Hebrew U, Bar-Ilan U, Stanford, MATCH-UP (TU Vienna), INFORMS (Indianapolis), Cornell, King's College London}
 
-    \honordatestyle{2021} &
-      \pvenue{Cornell; King's College London} \\
-
-    \honordatestyle{2022--26} &
-      \pvenue{Harvard (various workshops)} \\
-
-  \end{tabular*}
-\end{center}
-
-%-------------------------------------------------------------------------------
-\cvsubsection{Scheduled}
-%-------------------------------------------------------------------------------
-
-\begin{center}
-  \setlength\tabcolsep{0pt}
-  \setlength{\extrarowheight}{2pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} R{1.7cm} L{\textwidth - 2.5cm}}
-
-    \honordatestyle{2026} &
-      \pvenue{Riederau Workshop on Understanding of and Support for Economic Policies; Behavioral Approaches to Financial Decision Making (Booth); Brown; University of Toronto; CESifo Area Conference on Behavioural Economics} \\
-
-  \end{tabular*}
-\end{center}
+\presyear{2022--26}{Harvard (various workshops)}

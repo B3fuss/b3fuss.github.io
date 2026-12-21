@@ -48,6 +48,11 @@ without publishing.
   the class uses `fontspec` with `Path=` to load bundled TTFs. `pdflatex` will not work.
 - `cv.tex` uses the `draft` class option, which only sets `\overfullrule` and
   currently changes nothing in the output. Box warnings from the build are advisory.
+- **Presentations** (`cv/presentation.tex`) are compact run-in lists: one
+  `\presyear` paragraph per year, newest first, venues separated by commas with
+  details in parentheses, and everything before 2025 in a single "Pre-2025" entry.
+  Scheduled talks go under their year with `\sched` (a superscript *) after the
+  venue; remove it once the talk has happened.
 - **`cv.pdf` is a stable URL.** Don't rename it per-revision; anything already linking
   to it should keep working. The dated Oct 2025 PDF stays at the root for the same
   reason — it is not the current CV, just a preserved link target.
@@ -76,12 +81,11 @@ Compare, in both directions:
 - **Position, affiliation, email, dates.** The site's About paragraph and footer
   against `cv.tex`'s `\position`/`\email` and `cv/professional.tex`.
 - **Paper list and grouping.** Every paper on one should appear on the other, in a
-  matching group (JMP / working / published).
+  matching group (working / published).
 - **Titles, coauthor names, and coauthor order.** Order follows the actual byline,
   never alphabetical, and diacritics match on both (e.g. Rapha&euml;l Raux).
 - **Publication status.** Journal, volume, issue, pages, year, and R&R status.
-- **Abstracts.** The CV carries only the JMP abstract; when it is reworded, the
-  site's copy needs the same rewording.
+- **Abstracts.** These live only on the site; the CV carries none.
 
 ```bash
 pdftotext -layout cv.pdf -   # the CV as text, for diffing against index.html
